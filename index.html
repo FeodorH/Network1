@@ -3,864 +3,392 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drupal-coder - поддержка сайтов на Drupal</title>
-    
-    <!-- Bootstrap 3 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
-    
-    <!-- Шрифт Montserrat -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <title>Анкета - Задание 3</title>
     <style>
-        /* Основные стили */
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
-        
+
         body {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 400;
-            line-height: 1.6;
-            color: #333;
-            background: #fff;
-        }
-        
-        /* КОНТЕЙНЕР ДЛЯ ВСЕГО КОНТЕНТА (кроме хедера) */
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-        
-        /* ХЕДЕР НА ВСЮ ШИРИНУ ЭКРАНА */
-        .site-header {
-            position: relative;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             overflow: hidden;
-            width: 100%;
         }
-        
-        .header-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: -1;
-            background: #000;
-        }
-        
-        .video-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 0;
-        }
-        
-        /* НАВИГАЦИЯ НА ВСЮ ШИРИНУ */
-        .navbar {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 15px 0;
-            background: rgba(0, 0, 0, 0.7);
-        }
-        
-        .navbar .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo img {
-            height: 40px;
-            width: auto;
-        }
-        
-        .logo-text {
-            margin-left: 10px;
-            font-weight: 700;
-            font-size: 20px;
+
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            text-decoration: none;
-        }
-        
-        .logo-text span {
-            color: #ff0000;
-        }
-        
-        /* Основное меню (десктоп) */
-        .navbar-menu {
-            display: flex;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        
-        .navbar-menu > li {
-            position: relative;
-            margin-left: 25px;
-        }
-        
-        .navbar-menu > li > a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 16px;
-            padding: 10px 0;
-            position: relative;
-            transition: color 0.3s;
-        }
-        
-        /* Подчёркивание при наведении */
-        .navbar-menu > li > a:hover {
-            color: #fff;
-        }
-        
-        .navbar-menu > li > a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: #ff0000;
-            transition: width 0.3s ease;
-        }
-        
-        .navbar-menu > li > a:hover::after {
-            width: 100%;
-        }
-        
-        /* Выпадающее меню */
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: rgba(0, 0, 0, 0.95);
-            min-width: 220px;
-            padding: 15px 0;
-            list-style: none;
-            z-index: 1001;
-            border-top: 2px solid #ff0000;
-        }
-        
-        .dropdown-menu li {
-            margin: 0;
-        }
-        
-        .dropdown-menu a {
-            display: block;
-            padding: 10px 20px;
-            color: white;
-            text-decoration: none;
-            font-weight: 400;
-            transition: background 0.3s;
-        }
-        
-        .dropdown-menu a:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        
-        .dropdown:hover .dropdown-menu {
-            display: block;
-        }
-        
-        /* Кнопка меню для мобильных */
-        .navbar-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 24px;
-            cursor: pointer;
-            padding: 5px;
-        }
-        
-        /* КОНТЕНТ ХЕДЕРА внутри контейнера */
-        .header-content {
-            position: relative;
-            z-index: 1;
-            padding-top: 120px;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-left: 15px;
-            padding-right: 15px;
-        }
-        
-        .header-main {
-            padding: 60px 0;
-        }
-        
-        /* Левая часть хедера - согласно image.png */
-        .header-left {
-            margin-bottom: 40px;
-        }
-        
-        .header-title {
-            font-size: 48px;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-        
-        .header-title-line1 {
-            display: block;
-            font-size: 52px;
-        }
-        
-        .header-title-line2 {
-            display: block;
-            font-size: 52px;
-            color: #ffcc00;
-        }
-        
-        .header-subtitle {
-            font-size: 28px;
-            font-weight: 600;
-            margin-bottom: 25px;
-            color: #fff;
-        }
-        
-        .header-description {
-            font-size: 18px;
-            margin-bottom: 35px;
-            max-width: 500px;
-            opacity: 0.9;
-            line-height: 1.5;
-        }
-        
-        .header-btn {
-            display: inline-block;
-            background: #ff0000;
-            color: white;
-            padding: 18px 45px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 18px;
-            transition: background 0.3s;
-            text-transform: uppercase;
-            margin-bottom: 40px;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .header-btn:hover {
-            background: #cc0000;
-            color: white;
-            text-decoration: none;
-        }
-        
-        .section-divider {
-            width: 100%;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.3);
-            margin: 30px 0;
-        }
-        
-        /* Блок тарифов */
-        .header-tariffs {
-            margin-top: 20px;
-            padding: 0;
-        }
-        
-        .tariffs-title {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: #fff;
-            text-transform: uppercase;
-        }
-        
-        .tariff-text {
-            font-size: 16px;
-            margin-bottom: 25px;
-            opacity: 0.9;
-        }
-        
-        .tariff-badge {
-            display: inline-block;
-            background: #ff0000;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            margin-left: 10px;
-            vertical-align: middle;
-        }
-        
-        /* ПРАВАЯ ЧАСТЬ - КАРТОЧКИ 3x2 */
-            .header-card {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            padding: 15px 10px;
+            padding: 30px;
             text-align: center;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 120px;
-            height: 100%;
         }
-        
-        .header-card:hover {
-            transform: translateY(-3px);
-        }
-        
-        /* Сетка для карточек 3x2 */
-        .cards-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+
+        .form-header h1 {
+            font-size: 2em;
             margin-bottom: 10px;
+            font-weight: 600;
         }
-        
-        .cards-row:last-child {
-            margin-bottom: 0;
-        }
-        
-        /* Заголовок карточки */
-        .card-title {
-            font-size: 28px;
-            font-weight: 800;
-            color: #ffcc00;
-            margin-bottom: 5px;
-            line-height: 1;
-        }
-        
-        /* Описание карточки */
-        .card-description {
-            font-size: 11px;
+
+        .form-header p {
             opacity: 0.9;
-            line-height: 1.3;
-            margin: 0;
+            font-size: 1.1em;
         }
-        
-        /* Стиль для разделённого числа */
-        .split-number {
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-control:hover {
+            background: white;
+        }
+
+        .radio-group, .checkbox-group {
             display: flex;
-            align-items: baseline;
-            justify-content: center;
-            margin-bottom: 5px;
+            gap: 30px;
+            padding: 10px 0;
+            flex-wrap: wrap;
         }
-        
-        .split-number-large {
-            font-size: 32px;
-            font-weight: 800;
-            color: #ffcc00;
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
         }
-        
-        .split-number-small {
-            font-size: 20px;
-            font-weight: 800;
-            color: #ffcc00;
+
+        .radio-option input[type="radio"], 
+        .checkbox-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #667eea;
         }
-        
-        /* Убрать старые стили для large карточки */
-        .header-card.large {
-            display: none;
+
+        .radio-option span, 
+        .checkbox-option span {
+            color: #555;
+            font-size: 1em;
         }
-        
-        /* Адаптивность */
-        @media (max-width: 991px) {
-            .cards-row {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-            }
-            
-            .card-title {
-                font-size: 24px;
-            }
-            
-            .split-number-large {
-                font-size: 28px;
-            }
-            
-            .split-number-small {
-                font-size: 18px;
-            }
-            
-            .card-description {
-                font-size: 10px;
-            }
+
+        select[multiple] {
+            height: 150px;
+            padding: 10px;
         }
-        
-        @media (max-width: 767px) {
-            .cards-row {
-                grid-template-columns: 1fr;
-            }
-            
-            .header-card {
-                min-height: 100px;
-                padding: 12px 8px;
-            }
+
+        select[multiple] option {
+            padding: 8px 12px;
+            margin: 2px 0;
+            border-radius: 4px;
         }
-        
-        /* Обновление грида для карточек */
-        .cards-row {
+
+        select[multiple] option:hover {
+            background-color: #667eea;
+            color: white;
+        }
+
+        select[multiple] option:checked {
+            background-color: #764ba2 linear-gradient(0deg, #764ba2 0%, #764ba2 100%);
+            color: white;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 5px;
+            color: #888;
+            font-size: 0.85em;
+            font-style: italic;
+        }
+
+        .form-row {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
         }
-        
-        .cards-row.top-row {
+
+        .form-actions {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Сообщения об ошибках и успехе */
+        .message-container {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 15px 20px;
+            border-radius: 8px;
             margin-bottom: 10px;
+            animation: slideDown 0.5s ease;
         }
-        
-        /* Мобильные стили */
-        @media (max-width: 991px) {
-            .header-card.large {
-                flex-direction: row;
-                gap: 12px;
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
             }
-            
-            .card-image.large {
-                width: 100px;
-            }
-            
-            .card-title.large {
-                font-size: 20px;
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
-        
-        @media (max-width: 767px) {
-            .header-card.large {
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .form-body {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .radio-group {
                 flex-direction: column;
-                text-align: center;
                 gap: 10px;
             }
-            
-            .card-image.large {
-                width: 80px;
-                margin: 0 auto;
-            }
-            
-            .card-title.large {
-                font-size: 18px;
+
+            .form-header h1 {
+                font-size: 1.5em;
             }
         }
-        
-        .card-description {
-            font-size: 14px;
-            opacity: 0.9;
-            line-height: 1.3;
+
+        /* Дополнительные стили для красоты */
+        .form-group::after {
+            content: '';
+            display: block;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+            margin-top: 20px;
         }
-        
-        .card-description.large {
-            font-size: 14px;
+
+        .form-group:last-child::after {
+            display: none;
         }
-        
-        /* Маленькие карточки */
-        .small-card .card-title {
-            font-size: 32px;
-            margin-bottom: 8px;
+
+        /* Стилизация скроллбара для select multiple */
+        select[multiple]::-webkit-scrollbar {
+            width: 8px;
         }
-        
-        .small-card .card-description {
-            font-size: 12px;
+
+        select[multiple]::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
         }
-        
-        /* Особый стиль для карточки с разделённым числом */
-        .split-number {
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
-            margin-bottom: 8px;
+
+        select[multiple]::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 4px;
         }
-        
-        .split-number-large {
-            font-size: 40px;
-            font-weight: 800;
-            color: #ffcc00;
-        }
-        
-        .split-number-small {
-            font-size: 24px;
-            font-weight: 800;
-            color: #ffcc00;
-        }
-        
-        /* ОТСТУПЫ ДЛЯ ГРИДА 3x2 */
-        .cards-row.top-row {
-            margin-bottom: 15px;
-        }
-        
-        /* Мобильные стили */
-        @media (max-width: 991px) {
-            .navbar-toggle {
-                display: block;
-            }
-            
-            .navbar-menu {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: rgba(0, 0, 0, 0.95);
-                padding: 20px;
-                z-index: 1001;
-            }
-            
-            .navbar-menu.active {
-                display: flex;
-            }
-            
-            .navbar-menu > li {
-                margin: 10px 0;
-            }
-            
-            .dropdown-menu {
-                position: static;
-                background: rgba(0, 0, 0, 0.8);
-                margin-top: 10px;
-                display: none;
-            }
-            
-            .dropdown.active .dropdown-menu {
-                display: block;
-            }
-            
-            .header-title-line1,
-            .header-title-line2 {
-                font-size: 36px;
-            }
-            
-            .header-subtitle {
-                font-size: 22px;
-            }
-            
-            .cards-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .header-card.large {
-                grid-column: span 2;
-            }
-            
-            .card-image.large {
-                width: 140px;
-            }
-        }
-        
-        @media (max-width: 767px) {
-            .header-content {
-                padding-top: 100px;
-            }
-            
-            .cards-row {
-                grid-template-columns: 1fr;
-            }
-            
-            .header-card.large {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .card-image.large {
-                width: 100%;
-                max-width: 200px;
-                margin: 0 auto 15px;
-            }
-            
-            .header-title-line1,
-            .header-title-line2 {
-                font-size: 28px;
-            }
-            
-            .header-subtitle {
-                font-size: 18px;
-            }
-            
-            .header-btn {
-                padding: 15px 30px;
-                font-size: 16px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .header-title-line1,
-            .header-title-line2 {
-                font-size: 24px;
-            }
-            
-            .header-subtitle {
-                font-size: 16px;
-            }
-            
-            .header-description {
-                font-size: 14px;
-            }
+
+        select[multiple]::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
         }
     </style>
 </head>
 <body>
-    <!-- ШАПКА С ВИДЕО (на всю ширину экрана) -->
-    <header class="site-header">
-        <!-- Фоновое видео -->
-        <video autoplay muted loop class="header-video">
-            <source src="video.mp4" type="video/mp4">
-            Ваш браузер не поддерживает видео.
-        </video>
-        
-        <!-- Затемнение поверх видео -->
-        <div class="video-overlay"></div>
-        
-        <!-- НАВИГАЦИЯ -->
-        <nav class="navbar">
-            <div class="container">
-                <!-- Логотип -->
-                <a href="/" class="logo">
-                    <img src="/themes/custom/bootstrap_dc/images/logo-initlab.svg" alt="Drupal-coder" width="40" height="40">
-                    <div class="logo-text">DRUPAL <span>CODER</span></div>
-                </a>
-                
-                <!-- Кнопка меню для мобильных -->
-                <button class="navbar-toggle" id="mobile-menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </button>
-                
-                <!-- Основное меню -->
-                <ul class="navbar-menu" id="main-menu">
-                    <li><a href="/support">Поддержка Drupal</a></li>
-                    
-                    <!-- Выпадающий пункт "Администрирование" -->
-                    <li class="dropdown">
-                        <a href="#">Администрирование <i class="fas fa-chevron-down"></i></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="/migration">Миграция</a></li>
-                            <li><a href="/backup">Бэкапы</a></li>
-                            <li><a href="/security">Аудит безопасности</a></li>
-                            <li><a href="/optimization">Оптимизация скорости</a></li>
-                            <li><a href="/https">Переезд на HTTPS</a></li>
-                        </ul>
-                    </li>
-                    
-                    <li><a href="/promotion">Продвижение</a></li>
-                    <li><a href="/blog">Блог</a></li>
-                    <li><a href="/about">О нас</a></li>
-                    <li><a href="/projects">Проекты</a></li>
-                    <li><a href="/contacts">Контакты</a></li>
-                </ul>
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>📝 Анкета</h1>
+                <p>Заполните все поля формы для регистрации</p>
             </div>
-        </nav>
-        
-        <!-- КОНТЕНТ ХЕДЕРА (внутри контейнера) -->
-        <div class="header-content">
-            <div class="header-main">
-                <div class="row">
-                    <!-- ЛЕВАЯ ЧАСТЬ - ТЕКСТ И КНОПКА -->
-                    <div class="col-md-6">
-                        <div class="header-left">
-                            <h1 class="header-title">
-                                <span class="header-title-line1">ПОДДЕРЖКА</span>
-                                <span class="header-title-line2">САЙТОВ НА DRUPAL</span>
-                            </h1>
-                            
-                            <p class="header-subtitle">13 лет совершенствуем компетенции в Drupal поддержке!</p>
-                            
-                            <p class="header-description">
-                                Разрабатываем и оптимизируем модули, расширяем функциональность сайтов, 
-                                обновляем дизайн
-                            </p>
-                            
-                            <a href="#contact-form" class="header-btn">СВЯЗАТЬСЯ С НАМИ</a>
-                            
-                            <div class="section-divider"></div>
-                            
-                            <!-- Блок тарифов -->
-                            <div class="header-tariffs">
-                                <h3 class="tariffs-title">ТАРИФЫ</h3>
-                                <p class="tariff-text">
-                                    Drupal разработчика в России по версии Рейтинга Рунета
-                                    <span class="tariff-badge">#1</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- ПРАВАЯ ЧАСТЬ - КАРТОЧКИ 3x2 -->
-                    <div class="col-md-6">
-                        <div class="header-cards-container">
-                            <!-- Первая строка (3 карточки) -->
-                            <div class="cards-row">
-                                <!-- Карточка 1 (с иконкой) -->
-                                <div class="header-card small-card">
-                                    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;">
-                                        <img src="assets/cup.png" alt="Кубок" style="width: 30px; height: 30px;">
-                                        <div class="card-title">#1</div>
-                                    </div>
-                                    <p class="card-description">Drupal-разработчик России по версии Рейтинга Рунета</p>
-                                </div>
-                                
-                                <!-- Карточка 2 -->
-                                <div class="header-card small-card">
-                                    <div class="card-title">14</div>
-                                    <p class="card-description">лет опыта в сфере Drupal</p>
-                                </div>
-                                
-                                <!-- Карточка 3 -->
-                                <div class="header-card small-card">
-                                    <div class="card-title">30+</div>
-                                    <p class="card-description">сертификатов от Acquia 2022</p>
-                                </div>
-                            </div>
-                            
-                            <!-- Вторая строка (3 карточки) -->
-                            <div class="cards-row">
-                                <!-- Карточка 4 -->
-                                <div class="header-card small-card">
-                                    <div class="card-title">300+</div>
-                                    <p class="card-description">Проектов на поддержке</p>
-                                </div>
-                                
-                                <!-- Карточка 5 -->
-                                <div class="header-card small-card">
-                                    <div class="split-number">
-                                        <span class="split-number-large">90</span>
-                                        <span class="split-number-small">000+</span>
-                                    </div>
-                                    <p class="card-description">часов поддержки сайтов на Drupal</p>
-                                </div>
-                                
-                                <!-- Карточка 6 -->
-                                <div class="header-card small-card">
-                                    <div class="card-title">50+</div>
-                                    <p class="card-description">модулей и тем в формате DrupalGive</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+            
+            <div class="form-body">
+                <!-- Здесь будут отображаться сообщения об ошибках/успехе -->
+                <div class="message-container" id="messageContainer"></div>
 
-    <!-- ОСНОВНОЙ КОНТЕНТ (внутри контейнера) -->
-    <main class="container">
-        <!-- Здесь будут остальные секции сайта -->
-        <div style="padding: 100px 0; text-align: center;">
-            <h2>Основной контент сайта</h2>
-            <p>Эта часть ограничена шириной контейнера (max-width: 1200px)</p>
+                <form class="form" id="applicationForm" action="index.php" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ФИО <span class="required">*</span></label>
+                            <input type="text" name="fullname" class="form-control" placeholder="Иванов Иван Иванович" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Телефон <span class="required">*</span></label>
+                            <input type="tel" name="phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" name="email" class="form-control" placeholder="ivan@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Дата рождения <span class="required">*</span></label>
+                            <input type="date" name="birthdate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Пол <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="male" required>
+                                <span>Мужской</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="female">
+                                <span>Женский</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Любимые языки программирования <span class="required">*</span></label>
+                        <select name="languages[]" class="form-control" multiple required>
+                            <option value="1">Pascal</option>
+                            <option value="2">C</option>
+                            <option value="3">C++</option>
+                            <option value="4">JavaScript</option>
+                            <option value="5">PHP</option>
+                            <option value="6">Python</option>
+                            <option value="7">Java</option>
+                            <option value="8">Haskell</option>
+                            <option value="9">Clojure</option>
+                            <option value="10">Prolog</option>
+                            <option value="11">Scala</option>
+                        </select>
+                        <span class="help-text">Зажмите Ctrl (Cmd на Mac) для выбора нескольких</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Биография <span class="required">*</span></label>
+                        <textarea name="bio" class="form-control" placeholder="Расскажите о себе..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="agreement" value="1" required>
+                                <span>✅ Я ознакомлен(а) с условиями контракта</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">💾 Сохранить</button>
+                    </div>
+                </form>
+            </div>
         </div>
-    </main>
+    </div>
 
     <script>
-        // Мобильное меню
+        // Небольшой скрипт для отображения сообщений (если есть параметры в URL)
         document.addEventListener('DOMContentLoaded', function() {
-            const menuToggle = document.getElementById('mobile-menu-toggle');
-            const mainMenu = document.getElementById('main-menu');
+            const urlParams = new URLSearchParams(window.location.search);
+            const messageContainer = document.getElementById('messageContainer');
             
-            if (menuToggle) {
-                menuToggle.addEventListener('click', function() {
-                    mainMenu.classList.toggle('active');
-                });
-            }
-            
-            // Выпадающее меню для десктопа
-            const dropdowns = document.querySelectorAll('.dropdown');
-            
-            dropdowns.forEach(dropdown => {
-                if (window.innerWidth > 991) {
-                    // Для десктопа - по наведению
-                    dropdown.addEventListener('mouseenter', function() {
-                        this.querySelector('.dropdown-menu').style.display = 'block';
-                    });
-                    
-                    dropdown.addEventListener('mouseleave', function() {
-                        this.querySelector('.dropdown-menu').style.display = 'none';
-                    });
-                } else {
-                    // Для мобильных - по клику
-                    const dropdownToggle = dropdown.querySelector('a');
-                    
-                    dropdownToggle.addEventListener('click', function(e) {
-                        if (window.innerWidth <= 991) {
-                            e.preventDefault();
-                            dropdown.classList.toggle('active');
-                        }
-                    });
-                }
-            });
-            
-            // Закрытие меню при клике вне его
-            document.addEventListener('click', function(e) {
-                if (!e.target.closest('.navbar')) {
-                    mainMenu.classList.remove('active');
-                    
-                    dropdowns.forEach(dropdown => {
-                        dropdown.classList.remove('active');
-                    });
-                }
-            });
-            
-            // Плавная прокрутка
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    if (this.getAttribute('href') !== '#') {
-                        e.preventDefault();
-                        const targetId = this.getAttribute('href');
-                        const targetElement = document.querySelector(targetId);
-                        
-                        if (targetElement) {
-                            window.scrollTo({
-                                top: targetElement.offsetTop - 80,
-                                behavior: 'smooth'
-                            });
-                            
-                            // Закрытие меню
-                            mainMenu.classList.remove('active');
-                        }
-                    }
-                });
-            });
-        });
-        
-        // Адаптация меню при изменении размера окна
-        window.addEventListener('resize', function() {
-            const dropdowns = document.querySelectorAll('.dropdown');
-            const mainMenu = document.getElementById('main-menu');
-            
-            if (window.innerWidth > 991) {
-                // Для десктопа
-                mainMenu.classList.remove('active');
-                
-                dropdowns.forEach(dropdown => {
-                    dropdown.classList.remove('active');
-                    dropdown.querySelector('.dropdown-menu').style.display = 'none';
-                });
-            } else {
-                // Для мобильных
-                dropdowns.forEach(dropdown => {
-                    dropdown.querySelector('.dropdown-menu').style.display = 'none';
-                });
+            if (urlParams.get('success') === '1') {
+                const successDiv = document.createElement('div');
+                successDiv.className = 'message success-message';
+                successDiv.innerHTML = '✅ Данные успешно сохранены!';
+                messageContainer.appendChild(successDiv);
+            } else if (urlParams.get('error')) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'message error-message';
+                errorDiv.innerHTML = '❌ ' + decodeURIComponent(urlParams.get('error'));
+                messageContainer.appendChild(errorDiv);
             }
         });
     </script>
