@@ -27,8 +27,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($phone)) {
         $errorMessages[] = 'Телефон обязателен.';
-    } elseif (!preg_match('/^\+?[0-9\s\-\(\)]{7,20}$/', $phone)) {
-        $errorMessages[] = 'Телефон должен содержать только цифры, пробелы, дефисы, скобки, знак +, длиной от 7 до 20 символов.';
+    } else {
+        // Удаляем все НЕцифровые символы
+        $digitsOnly = preg_replace('/[^0-9]/', '', $phone);
+
+        // Проверяем, что осталось минимум 10 цифр
+        if (strlen($digitsOnly) < 10) {
+            $errorMessages[] = 'Телефон должен содержать минимум 10 цифр (сейчас ' . strlen($digitsOnly) . ').';
+        }
+
+        // Дополнительно можно проверить формат (разрешённые символы)
+        if (!preg_match('/^[0-9\s\+\-\(\)]+$/', $phone)) {
+            $errorMessages[] = 'Телефон может содержать только цифры, пробелы, +, -, (), и не должен содержать буквы.';
+        }
     }
 
     if (empty($email)) {
@@ -52,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($bio)) {
         $errorMessages[] = 'Биография обязательна.';
-    } elseif (mb_strlen($bio) > 5000) {
+    } elseif (strlen($bio) > 5000) {
         $errorMessages[] = 'Биография не должна превышать 5000 символов.';
     }
 
