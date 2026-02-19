@@ -303,7 +303,11 @@
 
                         <div class="form-group">
                             <label>Телефон <span class="required">*</span></label>
-                            <input type="tel" name="phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                            <input type="tel" name="phone" class="form-control" 
+       			    placeholder="+7 (999) 123-45-67" 
+       			    pattern="[0-9\s\+\-\(\)]{10,20}"
+     			    title="Введите номер телефона, минимум 10 цифр"
+      			    required>
                         </div>
                     </div>
 
